@@ -2,10 +2,11 @@
 // 主题色由设计（小鹿）维护，前端只引用，不要私自改色值
 
 const THEME = {
-  primary: '#2f6fed',
-  accent: '#7aa2f7',
+  primary: '#2ecc71',
+  accent: '#27ae60',
   text: '#1f2328',
-  bg: '#ffffff',
+  bg: '#f6fff9',
+  reminder: '#e74c3c',
 };
 
 // 课表页最多展示的课程数
