@@ -2,10 +2,10 @@
 // 主题色由设计（小鹿）维护，前端只引用，不要私自改色值
 
 const THEME = {
-  primary: '#2ecc71',
-  accent: '#27ae60',
+  primary: '#ff7a1a',
+  accent: '#ffb703',
   text: '#1f2328',
-  bg: '#f6fff9',
+  bg: '#fffdf8',
   reminder: '#e74c3c',
 };
 
