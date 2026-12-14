@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>星图 · 我的课表</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>我的课表</h1>
+    <p class="subtitle">星图 StarMap · 课程提醒</p>
+  </header>
+
+  <main>
+    <table>
+      <thead>
+        <tr><th>时间</th><th>课程</th><th>地点</th><th>提醒</th></tr>
+      </thead>
+      <tbody id="course-list"></tbody>
+    </table>
+    <p id="summary" class="summary"></p>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="schedule.js"></script>
+  <script>
+    // 把配置里的颜色注入成 CSS 变量
+    const root = document.documentElement;
+    ['primary', 'accent', 'text', 'bg', 'reminder'].forEach(function (key) {
+      if (THEME[key]) {
+        root.style.setProperty('--' + key, THEME[key]);
+      }
+    });
+  </script>
+</body>
+</html>

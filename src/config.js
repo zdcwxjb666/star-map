@@ -6,6 +6,7 @@ const THEME = {
   accent: '#ffb703',
   text: '#1f2328',
   bg: '#fffdf8',
+  reminder: '#e74c3c',
 };
 
 // 课表页最多展示的课程数
