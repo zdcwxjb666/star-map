@@ -15,7 +15,17 @@ function parseTime(text) {
   return Number(parts[0]) * 60 + Number(parts[1]);
 }
 
-function nextReminder(course, nowMinutes) {
+/**
+ * 计算某门课此刻应该显示的提醒文案。
+ *
+ * @param {{start: string, name: string, place: string}} course 课程对象
+ * @param {number} nowMinutes 当前时刻，换算成"今天第几分钟"
+ * @returns {string} '已结束' | '马上上课' | '还有 N 分钟' | '时间待定'
+ */
+function nextReminderText(course, nowMinutes) {
+  if (!course.start) {
+    return '时间待定';
+  }
   const start = parseTime(course.start);
   const diff = start - nowMinutes;
   if (diff < 0) {
@@ -24,7 +34,7 @@ function nextReminder(course, nowMinutes) {
   if (diff <= REMIND_BEFORE_MINUTES) {
     return '马上上课';
   }
-  return '还有 ' + diff + ' 分钟';
+  return `还有 ${diff} 分钟`;
 }
 
 function render() {
