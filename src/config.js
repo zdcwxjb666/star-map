@@ -11,3 +11,6 @@ const THEME = {
 
 // 课表页最多展示的课程数
 const MAX_COURSES = 3;
+
+// 上课前多少分钟开始提示"马上上课"
+const REMIND_BEFORE_MINUTES = 15;
