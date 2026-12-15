@@ -40,21 +40,25 @@ function nextReminderText(course, nowMinutes) {
 function render() {
   const now = new Date();
   const nowMinutes = now.getHours() * 60 + now.getMinutes();
+
+  // 课表页一屏只放得下 MAX_COURSES 门课，其余课程滚动查看（见需求文档）
   const visible = COURSES.slice(0, MAX_COURSES);
   const tbody = document.getElementById('course-list');
 
-  visible.forEach(function (course) {
+  visible.forEach((course) => {
     const tr = document.createElement('tr');
-    tr.innerHTML =
-      '<td>' + course.start + '</td>' +
-      '<td>' + course.name + '</td>' +
-      '<td>' + course.place + '</td>' +
-      '<td class="remind">' + nextReminder(course, nowMinutes) + '</td>';
+    tr.innerHTML = `
+      <td>${course.start}</td>
+      <td>${course.name}</td>
+      <td>${course.place}</td>
+      <td class="remind">${nextReminderText(course, nowMinutes)}</td>
+    `;
     tbody.appendChild(tr);
   });
 
   document.getElementById('summary').textContent =
-    '共 ' + COURSES.length + ' 门课，当前展示 ' + visible.length + ' 门';
+    `共 ${COURSES.length} 门课，当前展示 ${visible.length} 门`;
 }
+
 
 render();
