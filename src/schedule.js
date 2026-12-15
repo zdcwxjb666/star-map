@@ -9,7 +9,6 @@ const COURSES = [
   { start: '19:00', name: '中国电影史（选修）', place: 'D101' },
 ];
 
-const REMIND_BEFORE_MINUTES = 15;
 
 function parseTime(text) {
   const parts = text.split(':');
